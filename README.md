@@ -136,7 +136,9 @@ List all active ports
 yarp name list
 ```
 <details>
+
 <summary>result</summary>
+
 ```bash
 registration name /lucia-nuc-21 ip 192.168.1.221 port 10002 type tcp
 registration name /robotFace/expression:i ip 192.168.1.221 port 10011 type tcp
@@ -204,6 +206,7 @@ registration name /vehicleDriver/velocity:i ip 192.168.1.221 port 10041 type tcp
 registration name fallback ip 224.2.1.1 port 10000 type mcast
 *** end of message
 ```
+
 </details>
 
 ```bash
