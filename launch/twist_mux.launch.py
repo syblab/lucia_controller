@@ -44,12 +44,11 @@ def generate_launch_description():
             package='twist_mux',
             executable='twist_mux',
             output='screen',
+            emulate_tty=True,
             remappings={('/cmd_vel_out', LaunchConfiguration('cmd_vel_out'))},
             parameters=[
                 {'use_sim_time': LaunchConfiguration('use_sim_time')},
                 LaunchConfiguration('config_locks'),
             ],
-            output='screen',
-            emulate_tty=True,
         ),
     ])
