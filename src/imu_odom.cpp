@@ -16,8 +16,7 @@ public:
     {
         // ROS 2 Publishers and Subscribers
         odom_pub_ = this->create_publisher<nav_msgs::msg::Odometry>("/odom", 10);
-        imu_sub_ = this->create_subscription<sensor_msgs::msg::Imu>(
-            "/imu/data", 10, std::bind(&Imu3dOdometry::imuCallback, this, std::placeholders::_1));
+        imu_sub_ = this->create_subscription<sensor_msgs::msg::Imu>("/imu/data", 10, std::bind(&Imu3dOdometry::imuCallback, this, std::placeholders::_1));
         tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
         // Initialize state variables to zero

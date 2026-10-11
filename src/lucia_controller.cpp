@@ -124,7 +124,7 @@ void LuciaController::initialize_ros_interfaces()
 
 void LuciaController::initialize_timers()
 {
-    encoder_timer_ = this->create_wall_timer(std::chrono::milliseconds(50), std::bind(&LuciaController::encoder_timer_callback, this));
+    encoder_timer_ = this->create_wall_timer(std::chrono::milliseconds(25), std::bind(&LuciaController::encoder_timer_callback, this));
     watchdog_timer_ = this->create_wall_timer(std::chrono::milliseconds(1000), std::bind(&LuciaController::watchdog_timer_callback, this));
 }
 
