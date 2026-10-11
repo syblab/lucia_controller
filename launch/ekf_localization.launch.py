@@ -21,7 +21,7 @@ def generate_launch_description():
         default_value=PathJoinSubstitution([
             FindPackageShare('lucia_controller'),
             'config',
-            'ekf_minimum.yaml'
+            'ekf.yaml'
         ]),
         description="Path to EKF parameter file"
     )
