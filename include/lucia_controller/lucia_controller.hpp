@@ -57,6 +57,11 @@ private:
     double x_, y_, yaw_;
     double dt_;
 
+    // Odometry parameters
+    std::string odom_frame_id_;
+    std::string child_frame_id_;
+    bool publish_tf_;
+
     // Time tracking
     rclcpp::Time last_callback_time_;
     std::chrono::steady_clock::time_point last_cmd_time_;  // ← 新規

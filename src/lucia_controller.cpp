@@ -9,7 +9,7 @@ LuciaController::LuciaController()
       y_(0.0),
       yaw_(0.0),
       dt_(VehicleStateConstants::DEFAULT_DT),
-      cmd_timeout_warned_(false)
+      cmd_timeout_warned_(false),
 {
     // Initialize YARP network
     yarp::os::Network::init();
@@ -27,6 +27,15 @@ LuciaController::LuciaController()
         throw std::runtime_error("Failed to connect YARP ports");
     }
     RCLCPP_INFO(this->get_logger(), "All YARP ports connected successfully");
+
+    // Parameters
+    this->declare_parameter<std::string>("odom_frame_id", "odom");
+    this->declare_parameter<std::string>("child_frame_id", "base_link");
+    this->declare_parameter<bool>("publish_tf", true);
+
+    odom_frame_id_ = this->get_parameter("odom_frame_id").as_string();
+    child_frame_id_ = this->get_parameter("child_frame_id").as_string();
+    publish_tf_ = this->get_parameter("publish_tf").as_bool();
 
     // Publisher
     odom_publisher_ = this->create_publisher<nav_msgs::msg::Odometry>(
@@ -200,8 +209,8 @@ void LuciaController::publishOdometry(const rclcpp::Time& stamp, double vx, doub
     // Create odometry message
     auto odom = nav_msgs::msg::Odometry();
     odom.header.stamp = stamp;
-    odom.header.frame_id = "odom";
-    odom.child_frame_id = "base_footprint";
+    odom.header.frame_id = odom_frame_id_;
+    odom.child_frame_id = child_frame_id_;
 
     // Position
     odom.pose.pose.position.x = x_;
@@ -225,11 +234,15 @@ void LuciaController::publishOdometry(const rclcpp::Time& stamp, double vx, doub
 
     odom_publisher_->publish(odom);
 
+    if(!publish_tf_){
+        return;
+    }
+
     // Broadcast transform
     geometry_msgs::msg::TransformStamped transform;
     transform.header.stamp = stamp;
-    transform.header.frame_id = "odom";
-    transform.child_frame_id = "base_footprint";
+    transform.header.frame_id = odom_frame_id_;
+    transform.child_frame_id = child_frame_id_;
 
     transform.transform.translation.x = x_;
     transform.transform.translation.y = y_;
