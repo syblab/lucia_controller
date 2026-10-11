@@ -48,25 +48,8 @@ def generate_launch_description():
             parameters=[
                 {'use_sim_time': LaunchConfiguration('use_sim_time')},
                 LaunchConfiguration('config_locks'),
-            ]
+            ],
+            output='screen',
+            emulate_tty=True,
         ),
-        # Node(
-        #     package='twist_mux',
-        #     executable='twist_marker',
-        #     output='screen',
-        #     remappings={('/twist', LaunchConfiguration('cmd_vel_out'))},
-        #     parameters=[{
-        #         'use_sim_time': LaunchConfiguration('use_sim_time'),
-        #         'frame_id': 'base_link',
-        #         'scale': 1.0,
-        #         'vertical_position': 2.0}]),
-        # Node(
-        #     package='twist_mux',
-        #     executable='joystick_relay.py',
-        #     output='screen',
-        #     remappings={('joy_vel_in', 'input_joy/cmd_vel'),
-        #                 ('joy_vel_out', 'joy_vel')},
-        #     parameters=[
-        #         {'use_sim_time': LaunchConfiguration('use_sim_time')},
-        #         LaunchConfiguration('config_joy')])
     ])

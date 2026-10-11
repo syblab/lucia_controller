@@ -12,7 +12,13 @@ def generate_launch_description():
             package='lucia_controller',
             executable='lucia_controller_node',
             name='lucia_controller_node',
+            parameters=[
+                {'odom_frame_id': 'odom'},
+                {'child_frame_id': 'base_link'},
+                {'publish_tf': True},
+            ],
             output='screen',
+            emulate_tty=True,
         ),
 
         # Velocity smoother
@@ -33,6 +39,7 @@ def generate_launch_description():
                 ('/cmd_vel', '/collision_monitor/cmd_vel')
             ],
             output='screen',
+            emulate_tty=True,
         ),
         
         # lucia_trajectory_drawer_node
@@ -46,6 +53,7 @@ def generate_launch_description():
                 }
             ],
             output='screen',
+            emulate_tty=True,
         ),
 
         # lucia_collision_monitor_node
@@ -58,5 +66,6 @@ def generate_launch_description():
             ],
             # ros_arguments=['--log-level', 'debug'],
             output='screen',
+            emulate_tty=True,
         ),
     ])
