@@ -34,11 +34,11 @@ twist_mux:
         priority: 50
 
     locks:
-      reject_from_remote: # Rejecting cmd_vel input from Makuhari
+      reject_from_remote: # Rejecting cmd_vel input from Makuhari Messe
         topic   : /reject_makuhari_vel
         timeout : 0.0
         priority: 200
-      reject_tatto_vel :
+      reject_tatto_vel :  # Rejecting cmd_vel input from Makuhari Messe
         topic   : /reject_tatto_vel
         timeout : 0.0
         priority: 135
