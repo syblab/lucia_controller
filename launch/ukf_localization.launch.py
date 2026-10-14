@@ -16,7 +16,7 @@ def generate_launch_description():
         DeclareLaunchArgument("cf_gain_mag", default_value="0.01"),
     ]
 
-    ekf_yaml_arg = DeclareLaunchArgument(
+    ukf_yaml_arg = DeclareLaunchArgument(
         "ef_ekf_yaml",
         default_value=PathJoinSubstitution([
             FindPackageShare('lucia_controller'),
@@ -29,7 +29,7 @@ def generate_launch_description():
     # Optional topic override args
     ekf_topic_args = [
         DeclareLaunchArgument("ef_odom0", default_value="/odom"),
-        DeclareLaunchArgument("ef_imu0", default_value="/camera/gyro_accel/sample"),
+        DeclareLaunchArgument("ef_imu0", default_value="/imu/data"),
     ]
 
     cf_parameters = [{
@@ -40,21 +40,21 @@ def generate_launch_description():
         "gain_mag": LaunchConfiguration("cf_gain_mag"),
     }]
 
-    # complementary_filter_node = Node(
-    #     package='imu_complementary_filter',
-    #     executable='complementary_filter_node',
-    #     name='complementary_filter_node',
-    #     parameters=cf_parameters,
-    #     remappings=[
-    #         ('/imu/data_raw', '/camera/gyro_accel/sample'),
-    #     ],
-    #     output='screen',
-    # )
+    complementary_filter_node = Node(
+        package='imu_complementary_filter',
+        executable='complementary_filter_node',
+        name='complementary_filter_node',
+        parameters=cf_parameters,
+        remappings=[
+            ('/imu/data_raw', '/camera/gyro_accel/sample'),
+        ],
+        output='screen',
+    )
 
     ukf_node = Node(
         package='robot_localization',
         executable='ukf_node',
-        name='ekf_node',
+        name='ukf_node',
         parameters=[
             LaunchConfiguration("ef_ekf_yaml"),
             {
@@ -66,8 +66,8 @@ def generate_launch_description():
     )
 
     return LaunchDescription(
-        complementary_args + [ekf_yaml_arg] + ekf_topic_args + [
-            # complementary_filter_node,
+        complementary_args + [ukf_yaml_arg] + ekf_topic_args + [
+            complementary_filter_node,
             ukf_node,
         ]
     )
