@@ -13,7 +13,7 @@
   - `/cmd_vel` _(geometry_msgs/Twist)_
   - `/odom` _(nav_msgs/Odometry)_
 
-![Node & Topics](./manual/lucia_controller/node_motor.png)
+![Node & Topics](./manual/media/node_motor.png)
 
 ## Lucia internal network
 
@@ -70,15 +70,18 @@ cd ~/.config/yarp/
 cp yarp.conf _lucia_g.conf
 nano _lucia_g.conf
 ```
+
 YARP network configuration example  
 `_lucia_g.conf`
 ```yaml
 192.168.1.221 10000 yarp
 ```
+
 Set YARP namespace
 ```bash
 yarp namespace /lucia_g
 ```
+
 ## ROS2 Packages install & build
 Install robot-localization
 ```bash
