@@ -15,6 +15,10 @@
 
 ![Node & Topics](./manual/lucia_controller/node_motor.png)
 
+## Lucia internal network
+
+![lucia_ethernet](./manual/media/lucia_ethernet.png)
+
 ## 📋 Requirements
 - **OS:** Ubuntu 24.04
 - **ROS version:** ROS 2 Jazzy
